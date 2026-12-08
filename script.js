@@ -4,9 +4,28 @@
 (function () {
   'use strict';
 
-  /* Abrir sempre no topo: o navegador restaura a rolagem anterior ao recarregar */
+  /* Abrir no topo quando a visita vem de fora.
+     O Google indexa os atalhos internos (#contato, #areas) e, ao clicar num deles,
+     abria a página no meio. Âncora só é respeitada quando o clique é interno. */
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-  if (!window.location.hash) window.scrollTo(0, 0);
+
+  function veioDeFora() {
+    try {
+      return document.referrer.indexOf(window.location.origin) !== 0;
+    } catch (e) {
+      return true;
+    }
+  }
+
+  if (window.location.hash && veioDeFora()) {
+    try {
+      history.replaceState(null, '', window.location.pathname + window.location.search);
+    } catch (e) {}
+    window.scrollTo(0, 0);
+  } else if (!window.location.hash) {
+    window.scrollTo(0, 0);
+  }
+
   window.addEventListener('pageshow', function (e) {
     if (e.persisted && !window.location.hash) window.scrollTo(0, 0);
   });
