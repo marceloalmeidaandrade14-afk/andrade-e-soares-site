@@ -11,6 +11,34 @@
 <link rel="canonical" href="https://marceloalmeidaandrade14-afk.github.io/andrade-e-soares-site/">
 <meta property="og:url" content="https://marceloalmeidaandrade14-afk.github.io/andrade-e-soares-site/">
 <meta property="og:image" content="https://marceloalmeidaandrade14-afk.github.io/andrade-e-soares-site/assets/logo.svg">
+<script>
+/* Roda ANTES de a pagina renderizar.
+   1) Impede o navegador de restaurar a rolagem da visita anterior.
+   2) Se a visita veio de fora com atalho (#contato), remove o atalho antes do salto. */
+(function () {
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+
+  var h = window.location.hash;
+  var interno = false;
+  try { interno = document.referrer.indexOf(window.location.origin) === 0; } catch (e) {}
+
+  if (h && !interno) {
+    try { history.replaceState(null, '', window.location.pathname + window.location.search); } catch (e) {}
+    h = '';
+  }
+
+  if (!h) {
+    var topo = function () { window.scrollTo(0, 0); };
+    document.addEventListener('DOMContentLoaded', topo);
+    window.addEventListener('load', topo);
+    window.addEventListener('pageshow', function () {
+      if (!window.location.hash) topo();
+    });
+    setTimeout(topo, 60);
+    setTimeout(topo, 300);
+  }
+})();
+</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
