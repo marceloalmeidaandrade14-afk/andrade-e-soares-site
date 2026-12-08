@@ -4,6 +4,13 @@
 (function () {
   'use strict';
 
+  /* Abrir sempre no topo: o navegador restaura a rolagem anterior ao recarregar */
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  if (!window.location.hash) window.scrollTo(0, 0);
+  window.addEventListener('pageshow', function (e) {
+    if (e.persisted && !window.location.hash) window.scrollTo(0, 0);
+  });
+
   var header = document.querySelector('.site-header');
   var navToggle = document.getElementById('navToggle');
   var nav = document.getElementById('menu');
