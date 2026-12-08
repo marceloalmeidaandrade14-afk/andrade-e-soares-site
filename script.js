@@ -1,3 +1,6 @@
+/* ============================================================
+   Andrade & Soares — scripts do site
+   ============================================================ */
 (function () {
   'use strict';
 
@@ -5,6 +8,7 @@
   var navToggle = document.getElementById('navToggle');
   var nav = document.getElementById('menu');
 
+  /* Cabeçalho: fundo sólido ao rolar */
   function onScroll() {
     if (window.scrollY > 40) header.classList.add('scrolled');
     else header.classList.remove('scrolled');
@@ -12,6 +16,7 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
+  /* Menu mobile */
   if (navToggle && nav) {
     navToggle.addEventListener('click', function () {
       var open = nav.classList.toggle('open');
@@ -28,6 +33,7 @@
     });
   }
 
+  /* Revelação suave das seções */
   var reveals = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window && reveals.length) {
     var io = new IntersectionObserver(function (entries) {
@@ -46,25 +52,35 @@
     reveals.forEach(function (el) { el.classList.add('visible'); });
   }
 
+  /* Ano corrente no rodapé */
   var ano = document.getElementById('ano');
   if (ano) ano.textContent = new Date().getFullYear();
 
-  var WPP = '5514997826491';
+  /* WhatsApp — um botão para cada sócio, ambos com a mesma mensagem */
+  var WPP_MARCELO = '5514997826491';
+  var WPP_VIRGINIA = '5514996800971';
+  var msgWpp = 'Olá! Vim pelo site da Andrade & Soares e gostaria de falar com o escritório.';
+
   var wppBtn = document.getElementById('wppBtn');
   if (wppBtn) {
-    var msg = 'Olá! Vim pelo site da Andrade & Soares e gostaria de falar com o escritório.';
-    wppBtn.href = 'https://wa.me/' + WPP + '?text=' + encodeURIComponent(msg);
+    wppBtn.href = 'https://wa.me/' + WPP_MARCELO + '?text=' + encodeURIComponent(msgWpp);
+  }
+  var wppBtnDois = document.getElementById('wppBtnDois');
+  if (wppBtnDois) {
+    wppBtnDois.href = 'https://wa.me/' + WPP_VIRGINIA + '?text=' + encodeURIComponent(msgWpp);
   }
 
+  /* WhatsApp da assessoria contábil */
   var wppCont = document.getElementById('wppContabil');
   if (wppCont) {
     var msgCont = 'Olá, Maycon! Encontrei o seu contato no site da Andrade & Soares e gostaria de falar sobre assessoria contábil.';
     wppCont.href = 'https://wa.me/5514997146505?text=' + encodeURIComponent(msgCont);
   }
 
+  /* Formulário: compõe a mensagem e abre o programa de e-mail */
   var form = document.getElementById('contactForm');
   var note = document.getElementById('formNote');
-  var DESTINO = 'marceloandrade14@hotmail.com';
+  var DESTINO = 'marceloandrade14@hotmail.com,virginiachechi@gmail.com';
 
   if (form) {
     form.addEventListener('submit', function (ev) {
@@ -108,7 +124,7 @@
       window.location.href = link;
 
       note.className = 'form-note ok';
-      note.textContent = 'Abrimos seu programa de e-mail com a mensagem pronta. Se nada abrir, escreva direto para ' + DESTINO + '.';
+      note.textContent = 'Abrimos seu programa de e-mail com a mensagem pronta, endereçada ao Dr. Marcelo e à Dra. Virgínia. Se nada abrir, escreva para marceloandrade14@hotmail.com e virginiachechi@gmail.com.';
     });
   }
 })();
