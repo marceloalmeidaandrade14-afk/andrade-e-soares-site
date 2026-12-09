@@ -90,6 +90,36 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<style>
+/* ---------- QR codes de contato ---------- */
+.qr-band{ background:var(--areia-2); border-top:1px solid var(--linha); padding:clamp(56px,8vw,88px) 0; }
+.qr-head{ max-width:640px; margin-bottom:clamp(32px,5vw,48px); }
+.qr-head h2{ margin-bottom:14px; }
+.qr-sub{ font-size:.97rem; color:var(--texto-claro); line-height:1.75; }
+.qr-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(16px,2.6vw,28px); }
+.qr-card{
+  background:#fff; border:1px solid var(--linha); padding:clamp(20px,3vw,32px);
+  text-align:center; display:flex; flex-direction:column; align-items:center;
+  transition:box-shadow .25s ease, transform .25s ease;
+}
+.qr-card:hover{ box-shadow:0 14px 34px rgba(8,31,51,.10); transform:translateY(-3px); }
+.qr-card img{ width:100%; max-width:190px; height:auto; display:block; margin-bottom:18px; }
+.qr-card h3{ font-family:var(--serif); font-size:1.16rem; font-weight:600; margin:0 0 4px; color:var(--grafite); }
+.qr-num{ font-size:.92rem; color:var(--texto); letter-spacing:.02em; margin:0 0 2px; }
+.qr-oab{ font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; color:var(--texto-claro); margin:0; }
+.qr-card-site{ background:var(--azul); border-color:var(--azul); }
+.qr-card-site img{ background:#fff; padding:10px; border-radius:4px; }
+.qr-card-site h3{ color:#fff; }
+.qr-card-site .qr-num{ color:rgba(255,255,255,.92); }
+.qr-card-site .qr-oab{ color:rgba(255,255,255,.62); }
+.qr-note{ margin-top:26px; font-size:.86rem; color:var(--texto-claro); text-align:center; }
+.qr-note a{ color:var(--grafite); border-bottom:1px solid var(--linha); }
+.qr-note a:hover{ color:var(--azul); text-decoration:none; }
+@media (max-width:760px){
+  .qr-grid{ grid-template-columns:1fr; max-width:340px; margin:0 auto; }
+  .qr-card img{ max-width:210px; }
+}
+</style>
 </head>
 <body>
 
@@ -554,6 +584,47 @@
           </p>
         </form>
       </div>
+    </div>
+  </section>
+
+  <section class="qr-band" id="qr" aria-labelledby="qr-title">
+    <div class="wrap">
+      <div class="qr-head reveal">
+        <p class="eyebrow dark">Contato rápido</p>
+        <h2 id="qr-title">Aponte a câmera do celular</h2>
+        <p class="qr-sub">
+          O código abre direto a conversa no WhatsApp. Serve para quem está com o site aberto no
+          computador e quer continuar pelo celular — ou para a via impressa do escritório.
+        </p>
+      </div>
+
+      <div class="qr-grid">
+        <article class="qr-card reveal">
+          <img src="assets/qr/qr-whats-marcelo.svg" alt="QR code para falar no WhatsApp com o Dr. Marcelo Andrade" width="240" height="240" loading="lazy">
+          <h3>Dr. Marcelo</h3>
+          <p class="qr-num">(14) 99782-6491</p>
+          <p class="qr-oab">OAB/SP 341.494</p>
+        </article>
+
+        <article class="qr-card reveal">
+          <img src="assets/qr/qr-whats-virginia.svg" alt="QR code para falar no WhatsApp com a Dra. Virgínia Chechi" width="240" height="240" loading="lazy">
+          <h3>Dra. Virg&iacute;nia</h3>
+          <p class="qr-num">(14) 99680-0971</p>
+          <p class="qr-oab">OAB/SP 464.590</p>
+        </article>
+
+        <article class="qr-card reveal qr-card-site">
+          <img src="assets/qr/qr-site.svg" alt="QR code para abrir o site do escritório no celular" width="240" height="240" loading="lazy">
+          <h3>Site do escrit&oacute;rio</h3>
+          <p class="qr-num">Abrir no celular</p>
+          <p class="qr-oab">andrade &amp; soares</p>
+        </article>
+      </div>
+
+      <p class="qr-note reveal">
+        N&atilde;o consegue ler o c&oacute;digo? Use os bot&otilde;es acima ou ligue para
+        <a href="tel:+5514997826491">(14) 99782-6491</a>.
+      </p>
     </div>
   </section>
 
