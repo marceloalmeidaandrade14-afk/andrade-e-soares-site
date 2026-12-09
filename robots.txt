@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://marceloalmeidaandrade14-afk.github.io/andrade-e-soares-site/sitemap.xml
+Sitemap: https://andradeesoares.adv.br/sitemap.xml
