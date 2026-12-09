@@ -96,14 +96,14 @@
 .qr-head{ max-width:640px; margin-bottom:clamp(32px,5vw,48px); }
 .qr-head h2{ margin-bottom:14px; }
 .qr-sub{ font-size:.97rem; color:var(--texto-claro); line-height:1.75; }
-.qr-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(16px,2.6vw,28px); }
+.qr-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:clamp(14px,2.2vw,24px); }
 .qr-card{
   background:#fff; border:1px solid var(--linha); padding:clamp(20px,3vw,32px);
   text-align:center; display:flex; flex-direction:column; align-items:center;
   transition:box-shadow .25s ease, transform .25s ease;
 }
 .qr-card:hover{ box-shadow:0 14px 34px rgba(8,31,51,.10); transform:translateY(-3px); }
-.qr-card img{ width:100%; max-width:190px; height:auto; display:block; margin-bottom:18px; }
+.qr-card img{ width:100%; max-width:170px; height:auto; display:block; margin-bottom:18px; }
 .qr-card h3{ font-family:var(--serif); font-size:1.16rem; font-weight:600; margin:0 0 4px; color:var(--grafite); }
 .qr-num{ font-size:.92rem; color:var(--texto); letter-spacing:.02em; margin:0 0 2px; }
 .qr-oab{ font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; color:var(--texto-claro); margin:0; }
@@ -115,9 +115,13 @@
 .qr-note{ margin-top:26px; font-size:.86rem; color:var(--texto-claro); text-align:center; }
 .qr-note a{ color:var(--grafite); border-bottom:1px solid var(--linha); }
 .qr-note a:hover{ color:var(--azul); text-decoration:none; }
-@media (max-width:760px){
+@media (max-width:1000px){
+  .qr-grid{ grid-template-columns:repeat(2,1fr); }
+  .qr-card img{ max-width:200px; }
+}
+@media (max-width:560px){
   .qr-grid{ grid-template-columns:1fr; max-width:340px; margin:0 auto; }
-  .qr-card img{ max-width:210px; }
+  .qr-card img{ max-width:230px; }
 }
 </style>
 </head>
@@ -611,6 +615,13 @@
           <h3>Dra. Virg&iacute;nia</h3>
           <p class="qr-num">(14) 99680-0971</p>
           <p class="qr-oab">OAB/SP 464.590</p>
+        </article>
+
+        <article class="qr-card reveal">
+          <img src="assets/qr/qr-whats-oseias.svg" alt="QR code para falar no WhatsApp com o Dr. Oseias da Silva" width="240" height="240" loading="lazy">
+          <h3>Dr. Oseias</h3>
+          <p class="qr-num">(14) 99794-6371</p>
+          <p class="qr-oab">OAB/SP 556.924</p>
         </article>
 
         <article class="qr-card reveal qr-card-site">
