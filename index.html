@@ -132,8 +132,9 @@
 .fachada-fig figcaption{ margin-top:14px; font-size:.78rem; letter-spacing:.12em; text-transform:uppercase; color:#5E7079; text-align:center; }
 </style>
 <style>
-.fachada-media{position:relative;border-radius:4px;overflow:hidden;box-shadow:0 18px 50px -22px rgba(8,31,51,.35);}
-.fachada-media img{width:100%;height:auto;display:block;}
+.fachada-media{position:relative;border-radius:4px;overflow:hidden;box-shadow:0 18px 50px -22px rgba(8,31,51,.35);background:#EDEAE4;}
+.fachada-media img,.fachada-media video{width:100%;height:auto;display:block;}
+.fachada-media video{position:absolute;inset:0;}
 </style>
 </head>
 <body>
@@ -189,8 +190,11 @@
   <section class="fachada" aria-label="Fachada do escritório">
     <div class="wrap">
       <figure class="fachada-fig">
-        <div class="fachada-media" id="fachadaMedia">
-        <img id="fachadaFoto" src="assets/fachada.svg" alt="Letreiro da Andrade &amp; Soares na fachada do escritório, em Piratininga/SP" width="740" height="407" loading="lazy">
+        <div class="fachada-media">
+          <img id="fachadaFoto" src="assets/fachada.svg" alt="Letreiro da Andrade &amp; Soares na fachada do escritório, em Piratininga/SP" width="600" height="268">
+          <video id="fachadaVideo" width="600" height="268" muted loop playsinline autoplay preload="none" poster="assets/fachada.svg" aria-label="Letreiro da Andrade &amp; Soares">
+            <source data-src="" type="video/webm">
+          </video>
         </div>
         <figcaption>Fachada do escritório em Piratininga/SP &middot; atendimento presencial na região</figcaption>
       </figure>
@@ -745,7 +749,7 @@ window.addEventListener("load", function () {
     var s = document.createElement("script");
     s.src = "assets/fachada-video.js";
     s.async = true; document.body.appendChild(s);
-  }, 1200);
+  }, 800);
 });
 </script>
 </body>
