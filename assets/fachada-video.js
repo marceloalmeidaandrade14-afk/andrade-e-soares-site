@@ -7,10 +7,7 @@ window.__FACHADA={webm:'data:video/webm;base64,GkXfo59ChoEBQveBAULygQRC84EIQoKEd
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   if (navigator.connection && navigator.connection.saveData) return;
   var srcs = v.querySelectorAll('source');
-  for (var i = 0; i < srcs.length; i++) {
-    var t = srcs[i].getAttribute('data-src');
-    if (t) srcs[i].src = t;
-  }
+  for (var i = 0; i < srcs.length; i++) { srcs[i].src = f.webm; }
   v.load();
   var p = v.play(); if (p && p.catch) p.catch(function () {});
   v.addEventListener('playing', function () {
