@@ -10,8 +10,5 @@ window.__FACHADA={webm:'data:video/webm;base64,GkXfo59ChoEBQveBAULygQRC84EIQoKEd
   for (var i = 0; i < srcs.length; i++) { srcs[i].src = f.webm; }
   v.load();
   var p = v.play(); if (p && p.catch) p.catch(function () {});
-  v.addEventListener('playing', function () {
-    var img = document.getElementById('fachadaFoto');
-    if (img) img.style.display = 'none';
-  });
+  v.addEventListener('playing', function () { v.style.opacity = '1'; });
 })();
