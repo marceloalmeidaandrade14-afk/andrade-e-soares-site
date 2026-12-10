@@ -106,7 +106,7 @@
   /* Formulário: compõe a mensagem e abre o programa de e-mail */
   var form = document.getElementById('contactForm');
   var note = document.getElementById('formNote');
-  var DESTINO = 'marceloandrade14@hotmail.com,virginiachechi@gmail.com';
+  var DESTINO = 'contato@andradeesoares.adv.br';
 
   if (form) {
     form.addEventListener('submit', function (ev) {
@@ -150,7 +150,7 @@
       window.location.href = link;
 
       note.className = 'form-note ok';
-      note.textContent = 'Abrimos seu programa de e-mail com a mensagem pronta, endereçada ao Dr. Marcelo e à Dra. Virgínia. Se nada abrir, escreva para marceloandrade14@hotmail.com e virginiachechi@gmail.com.';
+      note.textContent = 'Abrimos seu programa de e-mail com a mensagem pronta, endereçada ao escritório. Se nada abrir, escreva para contato@andradeesoares.adv.br.';
     });
   }
 })();
