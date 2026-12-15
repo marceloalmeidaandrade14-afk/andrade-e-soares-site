@@ -106,13 +106,49 @@
   /* Formulário: monta a mensagem e entrega por WhatsApp (principal) ou e-mail.
      Antes ele abria só o programa de e-mail (mailto), o que perdia a mensagem de
      quem usa Gmail no navegador. Testado em 15/12/2026: o FormSubmit está atrás
-     de desafio do Cloudflare (HTTP 403), então não serve. Aqui nada depende de
-     terceiro: o visitante fecha o envio por WhatsApp, que sempre funciona, ou
-     pelo e-mail do escritório. */
+     de desafio do Cloudflare (HTTP 403) e o Web3Forms exigiria conta/chave, então
+     nada disso foi usado. Aqui não há dependência de terceiro: o visitante fecha o
+     envio pelo WhatsApp, que sempre funciona, ou pelo e-mail do escritório.
+     O bloco de escolha é criado aqui, sem precisar alterar o HTML. */
   var form = document.getElementById('contactForm');
   var note = document.getElementById('formNote');
-  var painel = document.getElementById('formAcoes');
   var DESTINO = 'contato@andradeesoares.adv.br';
+
+  function estiloDoBloco() {
+    if (document.getElementById('estilo-form-acoes')) return;
+    var st = document.createElement('style');
+    st.id = 'estilo-form-acoes';
+    st.textContent = [
+      '.form-acoes{margin-top:18px;padding:18px 18px 14px;',
+      'border:1px solid rgba(176,141,87,.45);border-radius:4px;background:rgba(176,141,87,.06);}',
+      '.form-acoes[hidden]{display:none;}',
+      '.form-acoes-titulo{font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;',
+      'color:#16313A;margin:0 0 12px;}',
+      '.form-acoes .btn{margin-bottom:8px;}',
+      '.form-acoes .btn:last-of-type{margin-bottom:0;}',
+      '.form-acoes-obs{font-size:.76rem;color:#6B6B6B;margin:10px 0 0;line-height:1.5;}'
+    ].join('');
+    document.head.appendChild(st);
+  }
+
+  function blocoDeEnvio() {
+    var el = document.getElementById('formAcoes');
+    if (el) return el;
+    estiloDoBloco();
+    el = document.createElement('div');
+    el.id = 'formAcoes';
+    el.className = 'form-acoes';
+    el.hidden = true;
+    el.innerHTML =
+      '<p class="form-acoes-titulo">Sua mensagem está pronta. Escolha como enviar:</p>' +
+      '<a id="acaoWhats" class="btn btn-primary btn-full" href="#" target="_blank" rel="noopener">Enviar pelo WhatsApp (mais rápido)</a>' +
+      '<a id="acaoEmail" class="btn btn-outline btn-full" href="#">Enviar por e-mail</a>' +
+      '<p class="form-acoes-obs">O WhatsApp abre com a mensagem já escrita — basta tocar em enviar.</p>';
+    var botao = form.querySelector('button[type="submit"]');
+    if (botao && botao.parentNode) botao.parentNode.insertBefore(el, botao.nextSibling);
+    else form.appendChild(el);
+    return el;
+  }
 
   function aviso(texto, erro) {
     if (!note) return;
@@ -135,7 +171,8 @@
         aviso('Preencha nome, e-mail e mensagem para continuar.', true);
         return;
       }
-      if (!document.getElementById('lgpd').checked) {
+      var lgpd = document.getElementById('lgpd');
+      if (lgpd && !lgpd.checked) {
         aviso('É necessário autorizar o contato para enviar a mensagem.', true);
         return;
       }
@@ -146,26 +183,19 @@
         'Assunto: ' + assunto + '\n\n' + texto;
 
       var assuntoEmail = '[Site] ' + assunto + ' — ' + nome;
+      var painel = blocoDeEnvio();
 
-      if (painel) {
-        var wpp = painel.querySelector('#acaoWhats');
-        var mail = painel.querySelector('#acaoEmail');
-        if (wpp) wpp.href = 'https://wa.me/' + WPP_MARCELO +
-          '?text=' + encodeURIComponent('Olá! Vim pelo site da Andrade & Soares.\n\n' + corpo);
-        if (mail) mail.href = 'mailto:' + DESTINO +
-          '?subject=' + encodeURIComponent(assuntoEmail) +
-          '&body=' + encodeURIComponent(corpo);
+      var wpp = painel.querySelector('#acaoWhats');
+      var mail = painel.querySelector('#acaoEmail');
+      if (wpp) wpp.href = 'https://wa.me/' + WPP_MARCELO +
+        '?text=' + encodeURIComponent('Olá! Vim pelo site da Andrade & Soares.\n\n' + corpo);
+      if (mail) mail.href = 'mailto:' + DESTINO +
+        '?subject=' + encodeURIComponent(assuntoEmail) +
+        '&body=' + encodeURIComponent(corpo);
 
-        painel.hidden = false;
-        painel.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        aviso('Escolha como enviar: pelo WhatsApp (mais rápido) ou por e-mail.', false);
-        var b = form.querySelector('button[type="submit"]');
-        if (b) b.textContent = 'Mensagem pronta — escolha abaixo como enviar';
-      } else {
-        window.location.href = 'mailto:' + DESTINO +
-          '?subject=' + encodeURIComponent(assuntoEmail) +
-          '&body=' + encodeURIComponent(corpo);
-      }
+      painel.hidden = false;
+      if (painel.scrollIntoView) painel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      aviso('', false);
     });
   }
 })();
