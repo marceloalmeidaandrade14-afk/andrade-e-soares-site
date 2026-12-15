@@ -103,10 +103,23 @@
     wppCont.href = 'https://wa.me/5514997146505?text=' + encodeURIComponent(msgCont);
   }
 
-  /* Formulário: compõe a mensagem e abre o programa de e-mail */
+  /* Formulário: monta a mensagem e entrega por WhatsApp (principal) ou e-mail.
+     Antes ele abria só o programa de e-mail (mailto), o que perdia a mensagem de
+     quem usa Gmail no navegador. Testado em 15/12/2026: o FormSubmit está atrás
+     de desafio do Cloudflare (HTTP 403), então não serve. Aqui nada depende de
+     terceiro: o visitante fecha o envio por WhatsApp, que sempre funciona, ou
+     pelo e-mail do escritório. */
   var form = document.getElementById('contactForm');
   var note = document.getElementById('formNote');
+  var painel = document.getElementById('formAcoes');
   var DESTINO = 'contato@andradeesoares.adv.br';
+
+  function aviso(texto, erro) {
+    if (!note) return;
+    note.className = 'form-note' + (erro ? '' : ' ok');
+    note.textContent = texto;
+    note.style.color = erro ? '#B4564B' : '';
+  }
 
   if (form) {
     form.addEventListener('submit', function (ev) {
@@ -119,38 +132,40 @@
       var texto = form.mensagem.value.trim();
 
       if (!nome || !email || !texto) {
-        note.className = 'form-note';
-        note.textContent = 'Preencha nome, e-mail e mensagem para continuar.';
-        note.style.color = '#B4564B';
+        aviso('Preencha nome, e-mail e mensagem para continuar.', true);
         return;
       }
       if (!document.getElementById('lgpd').checked) {
-        note.className = 'form-note';
-        note.textContent = 'É necessário autorizar o contato para enviar a mensagem.';
-        note.style.color = '#B4564B';
+        aviso('É necessário autorizar o contato para enviar a mensagem.', true);
         return;
       }
 
-      var corpo = [
-        'Nome: ' + nome,
-        'E-mail: ' + email,
-        tel ? 'Telefone: ' + tel : '',
-        'Assunto: ' + assunto,
-        '',
-        texto,
-        '',
-        '---',
-        'Mensagem enviada pelo site andradeesoares.adv.br'
-      ].filter(Boolean).join('\r\n');
+      var corpo = 'Nome: ' + nome + '\n' +
+        'E-mail: ' + email + '\n' +
+        (tel ? 'Telefone: ' + tel + '\n' : '') +
+        'Assunto: ' + assunto + '\n\n' + texto;
 
-      var link = 'mailto:' + DESTINO +
-        '?subject=' + encodeURIComponent('[Site] ' + assunto + ' — ' + nome) +
-        '&body=' + encodeURIComponent(corpo);
+      var assuntoEmail = '[Site] ' + assunto + ' — ' + nome;
 
-      window.location.href = link;
+      if (painel) {
+        var wpp = painel.querySelector('#acaoWhats');
+        var mail = painel.querySelector('#acaoEmail');
+        if (wpp) wpp.href = 'https://wa.me/' + WPP_MARCELO +
+          '?text=' + encodeURIComponent('Olá! Vim pelo site da Andrade & Soares.\n\n' + corpo);
+        if (mail) mail.href = 'mailto:' + DESTINO +
+          '?subject=' + encodeURIComponent(assuntoEmail) +
+          '&body=' + encodeURIComponent(corpo);
 
-      note.className = 'form-note ok';
-      note.textContent = 'Abrimos seu programa de e-mail com a mensagem pronta, endereçada ao escritório. Se nada abrir, escreva para contato@andradeesoares.adv.br.';
+        painel.hidden = false;
+        painel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        aviso('Escolha como enviar: pelo WhatsApp (mais rápido) ou por e-mail.', false);
+        var b = form.querySelector('button[type="submit"]');
+        if (b) b.textContent = 'Mensagem pronta — escolha abaixo como enviar';
+      } else {
+        window.location.href = 'mailto:' + DESTINO +
+          '?subject=' + encodeURIComponent(assuntoEmail) +
+          '&body=' + encodeURIComponent(corpo);
+      }
     });
   }
 })();
